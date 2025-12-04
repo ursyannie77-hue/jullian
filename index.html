@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Luxury Shoe Store</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <h1>Luxury Shoe Store</h1>
+</header>
+
+<div class="container">
+
+    <div id="loginBox">
+        <h2>Login</h2>
+        <input type="text" id="user" placeholder="Username" />
+        <input type="password" id="pass" placeholder="Password" />
+        <button onclick="login()">Log In</button>
+        <p id="loginMsg"></p>
+    </div>
+
+    <div id="store" class="hidden">
+        <button onclick="logout()" id="logoutBtn">Log Out</button>
+        <input
+            type="text"
+            id="search"
+            placeholder="Search shoes..."
+            onkeyup="searchProducts()"
+        />
+
+        <div class="products" id="productList"></div>
+
+        <div id="cart">
+            <h2>Your Cart</h2>
+            <ul id="cartItems"></ul>
+            <h3>Total: $<span id="total">0.00</span></h3>
+            <button onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

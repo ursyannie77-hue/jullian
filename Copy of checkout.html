@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="checkoutPage">
+    <h1>Order Summary</h1>
+    <ul id="checkoutItems"></ul>
+    <h2>Total: $<span id="checkoutTotal"></span></h2>
+
+    <form id="purchaseForm">
+        <h2>Purchase Details</h2>
+        <input type="text" id="fullName" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="text" id="address" placeholder="Shipping Address" required>
+        <input type="text" id="cardNumber" placeholder="Credit Card Number" maxlength="16" pattern="\d{16}" required>
+        <input type="month" id="expiry" placeholder="Expiration Date" required>
+        <input type="text" id="cvv" placeholder="CVV" maxlength="3" pattern="\d{3}" required>
+        <button type="submit">Complete Purchase</button>
+    </form>
+
+    <div id="thankYou" class="hidden">
+        <h2>Thank you for your purchase!</h2>
+        <p>Your order has been received and is being processed.</p>
+        <button onclick="goBack()">Back to Store</button>
+    </div>
+</div>
+
+<script>
+const cart = JSON.parse(localStorage.getItem("checkoutCart")) || [];
+const list = document.getElementById("checkoutItems");
+const totalSpan = document.getElementById("checkoutTotal");
+const form = document.getElementById("purchaseForm");
+const thankYou = document.getElementById("thankYou");
+
+let total = 0;
+cart.forEach(item=>{
+    list.innerHTML+=`<li>${item.name} - $${item.price}</li>`;
+    total+=item.price;
+});
+totalSpan.innerText=total.toFixed(2);
+
+form.addEventListener("submit",function(e){
+    e.preventDefault();
+    localStorage.removeItem("checkoutCart");
+    localStorage.removeItem("cart");
+    form.classList.add("hidden");
+    thankYou.classList.remove("hidden");
+});
+
+function goBack(){
+    window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>
